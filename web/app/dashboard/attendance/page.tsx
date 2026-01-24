@@ -1,7 +1,14 @@
 "use client";
 
-import React, { useState, use } from 'react';
-import { CheckSquare, Calendar, Users, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useState, useEffect, use } from 'react';
+import { CheckSquare, Calendar, Users, ArrowRight, Sparkles, Loader2 } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
+
+interface Batch {
+    id: string;
+    name: string;
+    category: string;
+}
 
 export default function AttendancePage({
     params,
@@ -14,6 +21,28 @@ export default function AttendancePage({
     const resolvedSearchParams = use(searchParams);
     const [isLaunching, setIsLaunching] = useState(false);
     const [sessionStarted, setSessionStarted] = useState(false);
+    const [batches, setBatches] = useState<Batch[]>([]);
+    const [loading, setLoading] = useState(true);
+    const orgId = '2bff982b-f542-4f9d-a644-682be144d625';
+
+    const fetchBatches = async () => {
+        setLoading(true);
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/classes?org_id=${orgId}`);
+            if (response.ok) {
+                const data = await response.json();
+                setBatches(data);
+            }
+        } catch (error) {
+            console.error('Failed to fetch batches:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchBatches();
+    }, []);
 
     const handleLaunch = () => {
         setIsLaunching(true);
@@ -57,12 +86,24 @@ export default function AttendancePage({
                             <h2 className="text-xl font-bold text-slate-900">Start Attendance Session</h2>
                             <p className="text-slate-500 text-center mt-2 max-w-md">Select a batch to generate a unique QR code for students to scan.</p>
                             <div className="w-full max-w-sm mt-8 space-y-4">
-                                <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                                    <option>Select a batch...</option>
-                                    <option>Advanced Mathematics</option>
-                                    <option>Introduction to Physics</option>
-                                    <option>Modern World History</option>
-                                </select>
+                                <div className="relative">
+                                    <select
+                                        disabled={loading}
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 appearance-none disabled:opacity-50"
+                                    >
+                                        <option>{loading ? 'Loading batches...' : 'Select a batch...'}</option>
+                                        {batches.map(batch => (
+                                            <option key={batch.id} value={batch.id}>
+                                                {batch.name}
+                                            </option>
+                                        ))}
+                                    </select>
+                                    {loading && (
+                                        <div className="absolute right-4 top-1/2 -translate-y-1/2">
+                                            <Loader2 size={18} className="animate-spin text-slate-400" />
+                                        </div>
+                                    )}
+                                </div>
                                 <button
                                     onClick={handleLaunch}
                                     disabled={isLaunching}
