@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, use } from 'react';
 import { BarChart3, Download, Calendar, Filter, FileText, CheckCircle2, XCircle, Clock } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
 
 export default function ReportsPage({
     params,
@@ -21,8 +22,8 @@ export default function ReportsPage({
         setLoading(true);
         try {
             const [statsRes, classesRes] = await Promise.all([
-                fetch(`http://localhost:3001/api/reports/stats?org_id=${orgId}`),
-                fetch(`http://localhost:3001/api/reports/classes?org_id=${orgId}`)
+                fetch(`${API_BASE_URL}/api/reports/stats?org_id=${orgId}`),
+                fetch(`${API_BASE_URL}/api/reports/classes?org_id=${orgId}`)
             ]);
 
             const statsData = await statsRes.json();

@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import { Plus, Search, Filter, RefreshCw } from 'lucide-react';
 import UsersTable from '@/components/UsersTable';
 import CreateUserModal from '@/components/CreateUserModal';
+import { API_BASE_URL } from '@/lib/api';
 
 export default function UsersPage({
     params,
@@ -23,7 +24,7 @@ export default function UsersPage({
     const fetchUsers = async () => {
         setLoading(true);
         try {
-            const response = await fetch('http://localhost:3001/api/users');
+            const response = await fetch(`${API_BASE_URL}/api/users`);
             const data = await response.json();
             setUsers(data);
         } catch (error) {

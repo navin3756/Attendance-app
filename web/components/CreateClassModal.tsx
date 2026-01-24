@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { X, Loader2 } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
 
 const classSchema = z.object({
     name: z.string().min(3, 'Class name must be at least 3 characters'),
@@ -33,7 +34,7 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
 
     const onSubmit = async (data: ClassFormValues) => {
         try {
-            const response = await fetch('http://localhost:3001/api/classes', {
+            const response = await fetch(`${API_BASE_URL}/api/classes`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
