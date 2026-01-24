@@ -40,10 +40,23 @@ export default async function Home({
 
                 {/* Status Badge */}
                 <div className="px-6 py-3 bg-gradient-to-r from-green-500/20 to-emerald-500/20 border border-green-400/30 rounded-full backdrop-blur-sm">
-                    <span className="flex items-center gap-2 text-green-400 font-medium">
+                    <span className="flex items-center gap-2 text-green-400 font-medium text-sm">
                         <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
-                        Ready for Development
+                        System Online
                     </span>
+                </div>
+
+                {/* Call to Action */}
+                <div className="mt-10 flex flex-col sm:flex-row gap-4">
+                    <a
+                        href="/dashboard"
+                        className="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg shadow-indigo-500/30 hover:bg-indigo-700 transition-all hover:scale-105 active:scale-95 text-center flex items-center justify-center gap-2"
+                    >
+                        Launch Admin Dashboard
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </a>
                 </div>
 
                 {/* Feature Cards */}
