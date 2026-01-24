@@ -1,7 +1,6 @@
-"use client";
-
-import React, { use } from 'react';
+import React, { useState, use } from 'react';
 import { BookOpen, Plus, Search, Filter } from 'lucide-react';
+import CreateClassModal from '@/components/CreateClassModal';
 
 export default function ClassesPage({
     params,
@@ -12,6 +11,13 @@ export default function ClassesPage({
 }) {
     const resolvedParams = use(params);
     const resolvedSearchParams = use(searchParams);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+    const handleSuccess = () => {
+        setRefreshTrigger(prev => prev + 1);
+    };
+
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -19,7 +25,10 @@ export default function ClassesPage({
                     <h1 className="text-2xl font-bold text-slate-900">Class Management</h1>
                     <p className="text-slate-500 text-sm mt-1">View and manage all class schedules and assignments.</p>
                 </div>
-                <button className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl shadow-sm hover:bg-indigo-700 transition-all font-medium whitespace-nowrap active:scale-95">
+                <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl shadow-sm hover:bg-indigo-700 transition-all font-medium whitespace-nowrap active:scale-95"
+                >
                     <Plus size={18} />
                     Create New Class
                 </button>
@@ -51,10 +60,19 @@ export default function ClassesPage({
                 </div>
                 <h3 className="text-slate-800 font-bold italic">No classes found</h3>
                 <p className="text-slate-500 text-sm max-w-xs mt-1">Start by creating your first class session to begin tracking attendance.</p>
-                <button className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all">
+                <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all active:scale-95"
+                >
                     Get Started
                 </button>
             </div>
+
+            <CreateClassModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onSuccess={handleSuccess}
+            />
         </div>
     );
 }
