@@ -5,10 +5,10 @@ import { BookOpen, Plus, Search, Filter, Trash2, GraduationCap, MapPin } from 'l
 import CreateClassModal from '@/components/CreateClassModal';
 import { API_BASE_URL } from '@/lib/api';
 
-interface Class {
+interface Batch {
     id: string;
     name: string;
-    department: string;
+    category: string;
     created_at: string;
 }
 
@@ -23,27 +23,27 @@ export default function ClassesPage({
     const resolvedSearchParams = use(searchParams);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [refreshTrigger, setRefreshTrigger] = useState(0);
-    const [classes, setClasses] = useState<Class[]>([]);
+    const [batches, setBatches] = useState<Batch[]>([]);
     const [loading, setLoading] = useState(true);
     const orgId = '2bff982b-f542-4f9d-a644-682be144d625'; // Default test org
 
-    const fetchClasses = async () => {
+    const fetchBatches = async () => {
         setLoading(true);
         try {
             const response = await fetch(`${API_BASE_URL}/api/classes?org_id=${orgId}`);
             if (response.ok) {
                 const data = await response.json();
-                setClasses(data);
+                setBatches(data);
             }
         } catch (error) {
-            console.error('Failed to fetch classes:', error);
+            console.error('Failed to fetch batches:', error);
         } finally {
             setLoading(false);
         }
     };
 
     useEffect(() => {
-        fetchClasses();
+        fetchBatches();
     }, [refreshTrigger]);
 
     const handleSuccess = () => {
@@ -78,10 +78,12 @@ export default function ClassesPage({
                 <div className="relative w-full md:w-48 text-sm">
                     <Filter className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                     <select className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none appearance-none">
-                        <option>All Departments</option>
-                        <option>Science</option>
-                        <option>Arts</option>
-                        <option>Commerce</option>
+                        <option>All Categories</option>
+                        <option>Scottsdale</option>
+                        <option>Gilbert</option>
+                        <option>Chandler</option>
+                        <option>N. Phoenix</option>
+                        <option>Glendale</option>
                     </select>
                 </div>
             </div>
@@ -91,16 +93,16 @@ export default function ClassesPage({
                     <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mb-4" />
                     <p className="text-slate-500 font-medium">Loading classes...</p>
                 </div>
-            ) : classes.length > 0 ? (
+            ) : batches.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {classes.map((cls) => (
+                    {batches.map((cls) => (
                         <div key={cls.id} className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 hover:shadow-md transition-all group">
                             <div className="flex items-start justify-between mb-4">
                                 <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
                                     <BookOpen size={24} />
                                 </div>
                                 <span className="px-3 py-1 bg-slate-50 text-slate-500 rounded-full text-[10px] font-bold uppercase tracking-wider border border-slate-100">
-                                    {cls.department}
+                                    {cls.category}
                                 </span>
                             </div>
                             <h3 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">{cls.name}</h3>
