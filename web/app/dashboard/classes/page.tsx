@@ -1,9 +1,17 @@
 "use client";
 
-import React from 'react';
+import React, { use } from 'react';
 import { BookOpen, Plus, Search, Filter } from 'lucide-react';
 
-export default function ClassesPage() {
+export default function ClassesPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ [key: string]: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const resolvedParams = use(params);
+    const resolvedSearchParams = use(searchParams);
     return (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

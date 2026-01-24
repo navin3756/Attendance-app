@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { BarChart3, Download, Calendar, Filter, FileText, CheckCircle2, XCircle, Clock } from 'lucide-react';
 
-export default function ReportsPage() {
+export default function ReportsPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ [key: string]: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const resolvedParams = use(params);
+    const resolvedSearchParams = use(searchParams);
     const [stats, setStats] = useState({ present: 0, absent: 0, late: 0, total: 0 });
     const [classReports, setClassReports] = useState([]);
     const [loading, setLoading] = useState(true);

@@ -1,11 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { Plus, Search, Filter, RefreshCw } from 'lucide-react';
 import UsersTable from '@/components/UsersTable';
 import CreateUserModal from '@/components/CreateUserModal';
 
-export default function UsersPage() {
+export default function UsersPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ [key: string]: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const resolvedParams = use(params);
+    const resolvedSearchParams = use(searchParams);
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,9 +37,17 @@ export default function UsersPage() {
         fetchUsers();
     }, []);
 
-    const filteredUsers = users.filter((user) => {
-        const matchesSearch = user.full_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            user.email.toLowerCase().includes(searchQuery.toLowerCase());
+    interface User {
+        id: string;
+        full_name: string;
+        email: string;
+        role: string;
+        created_at: string;
+    }
+
+    const filteredUsers = users.filter((user: User) => {
+        const matchesSearch = (user.full_name?.toLowerCase() || '').includes(searchQuery.toLowerCase()) ||
+            (user.email?.toLowerCase() || '').includes(searchQuery.toLowerCase());
         const matchesRole = roleFilter ? user.role === roleFilter : true;
         return matchesSearch && matchesRole;
     });

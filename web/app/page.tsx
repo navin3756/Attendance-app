@@ -1,4 +1,12 @@
-export default function Home() {
+export default async function Home({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ [key: string]: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const resolvedParams = await params;
+    const resolvedSearchParams = await searchParams;
     return (
         <main className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
             <div className="flex flex-col items-center justify-center min-h-screen p-8">
