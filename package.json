@@ -1,0 +1,19 @@
+{
+  "name": "attendance-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Attendance tracking app with Express backend, Next.js web, and Expo mobile",
+  "scripts": {
+    "backend:dev": "cd backend && npm run dev",
+    "web:dev": "cd web && npm run dev",
+    "mobile:dev": "cd mobile && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../web && npm install && cd ../mobile && npm install"
+  },
+  "workspaces": [
+    "backend",
+    "web",
+    "mobile"
+  ],
+  "author": "",
+  "license": "ISC"
+}
