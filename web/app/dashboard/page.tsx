@@ -58,7 +58,12 @@ export default function DashboardOverview() {
                 <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                     <div className="px-8 py-6 border-b border-slate-50 flex items-center justify-between">
                         <h2 className="font-bold text-slate-900">Today's Classes</h2>
-                        <button className="text-sm font-semibold text-indigo-600 hover:text-indigo-700">View Schedule</button>
+                        <button
+                            onClick={() => alert('Full schedule management coming soon!')}
+                            className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                        >
+                            View Schedule
+                        </button>
                     </div>
                     <div className="p-4">
                         {[1, 2, 3].map((i) => (
@@ -99,7 +104,10 @@ export default function DashboardOverview() {
                         <div className="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                         <h3 className="text-xl font-bold relative z-10">Attendance Report</h3>
                         <p className="text-indigo-100 text-sm mt-2 relative z-10">Generate weekly attendance summary for all departments.</p>
-                        <button className="mt-6 w-full py-3 bg-white text-indigo-600 rounded-2xl font-bold shadow-sm hover:bg-indigo-50 transition-all active:scale-[0.98] relative z-10">
+                        <button
+                            onClick={() => alert('Generating Weekly Attendance PDF...')}
+                            className="mt-6 w-full py-3 bg-white text-indigo-600 rounded-2xl font-bold shadow-sm hover:bg-indigo-50 transition-all active:scale-[0.98] relative z-10"
+                        >
                             Download PDF
                         </button>
                     </div>
@@ -107,11 +115,17 @@ export default function DashboardOverview() {
                     <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
                         <h3 className="font-bold text-slate-900 mb-6">Quick Links</h3>
                         <div className="space-y-3">
-                            <button className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all group">
+                            <button
+                                onClick={() => alert('Organization Management access required.')}
+                                className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all group"
+                            >
                                 <span className="text-sm font-semibold text-slate-700">Manage Organizations</span>
                                 <ArrowUpRight size={16} className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm" />
                             </button>
-                            <button className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all group text-sm">
+                            <button
+                                onClick={() => alert('Opening System Core Settings...')}
+                                className="w-full flex items-center justify-between p-4 bg-slate-50 hover:bg-slate-100 rounded-2xl transition-all group text-sm"
+                            >
                                 <span className="text-sm font-semibold text-slate-700">System Settings</span>
                                 <ArrowUpRight size={16} className="text-slate-400 group-hover:text-indigo-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                             </button>
