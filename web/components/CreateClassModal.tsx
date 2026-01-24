@@ -7,12 +7,12 @@ import * as z from 'zod';
 import { X, Loader2 } from 'lucide-react';
 import { API_BASE_URL } from '@/lib/api';
 
-const classSchema = z.object({
-    name: z.string().min(3, 'Class name must be at least 3 characters'),
-    department: z.string().min(2, 'Department is required'),
+const batchSchema = z.object({
+    name: z.string().min(3, 'Batch name must be at least 3 characters'),
+    category: z.string().min(1, 'Category is required'),
 });
 
-type ClassFormValues = z.infer<typeof classSchema>;
+type BatchFormValues = z.infer<typeof batchSchema>;
 
 interface CreateClassModalProps {
     isOpen: boolean;
@@ -26,20 +26,20 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
         handleSubmit,
         reset,
         formState: { errors, isSubmitting }
-    } = useForm<ClassFormValues>({
-        resolver: zodResolver(classSchema)
+    } = useForm<BatchFormValues>({
+        resolver: zodResolver(batchSchema)
     });
 
     if (!isOpen) return null;
 
-    const onSubmit = async (data: ClassFormValues) => {
+    const onSubmit = async (data: BatchFormValues) => {
         try {
             const response = await fetch(`${API_BASE_URL}/api/classes`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     name: data.name,
-                    department: data.department,
+                    category: data.category,
                     org_id: '2bff982b-f542-4f9d-a644-682be144d625' // Default test org
                 }),
             });
@@ -81,17 +81,23 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
                     </div>
 
                     <div className="space-y-1.5">
-                        <label className="text-sm font-semibold text-slate-700">Department</label>
+                        <label className="text-sm font-semibold text-slate-700">Category / Location</label>
                         <select
-                            {...register('department')}
-                            className={`w-full px-4 py-2.5 bg-slate-50 border ${errors.department ? 'border-red-300 focus:ring-red-500/20' : 'border-slate-200 focus:ring-indigo-500/20'} rounded-xl focus:outline-none focus:ring-4 transition-all appearance-none`}
+                            {...register('category')}
+                            className={`w-full px-4 py-2.5 bg-slate-50 border ${errors.category ? 'border-red-300 focus:ring-red-500/20' : 'border-slate-200 focus:ring-indigo-500/20'} rounded-xl focus:outline-none focus:ring-4 transition-all appearance-none`}
                         >
-                            <option value="">Select Department</option>
-                            <option value="Science">Science</option>
-                            <option value="Arts">Arts</option>
-                            <option value="Commerce">Commerce</option>
+                            <option value="">Select Category</option>
+                            <option value="Scottsdale">Scottsdale</option>
+                            <option value="Gilbert">Gilbert</option>
+                            <option value="Chandler">Chandler</option>
+                            <option value="N. Phoenix">North Phoenix</option>
+                            <option value="Glendale">Glendale</option>
+                            <option value="East Valley">East Valley (Couples)</option>
+                            <option value="Elite Team">Elite Competitive Team</option>
+                            <option value="Private">Private Classes</option>
+                            <option value="Special Events">Special Events (Let's Nacho)</option>
                         </select>
-                        {errors.department && <p className="text-xs text-red-500 font-medium">{errors.department.message}</p>}
+                        {errors.category && <p className="text-xs text-red-500 font-medium">{errors.category.message}</p>}
                     </div>
 
                     <div className="flex gap-3 pt-4">
