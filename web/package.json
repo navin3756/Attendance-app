@@ -9,7 +9,7 @@
         "lint": "next lint"
     },
     "dependencies": {
-        "@hookform/resolvers": "^3.3.4",
+        "@hookform/resolvers": "3.3.4",
         "@supabase/ssr": "^0.1.0",
         "@supabase/supabase-js": "^2.39.0",
         "lucide-react": "^0.563.0",
@@ -17,7 +17,7 @@
         "react": "^18.2.0",
         "react-dom": "^18.2.0",
         "react-hook-form": "^7.71.1",
-        "zod": "^3.22.4"
+        "zod": "3.22.4"
     },
     "devDependencies": {
         "@types/node": "^20.10.6",
