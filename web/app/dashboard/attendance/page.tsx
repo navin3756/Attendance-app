@@ -55,10 +55,10 @@ export default function AttendancePage({
                                 <CheckSquare size={40} />
                             </div>
                             <h2 className="text-xl font-bold text-slate-900">Start Attendance Session</h2>
-                            <p className="text-slate-500 text-center mt-2 max-w-md">Select a class to generate a unique QR code for students to scan.</p>
+                            <p className="text-slate-500 text-center mt-2 max-w-md">Select a batch to generate a unique QR code for students to scan.</p>
                             <div className="w-full max-w-sm mt-8 space-y-4">
                                 <select className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
-                                    <option>Select a class...</option>
+                                    <option>Select a batch...</option>
                                     <option>Advanced Mathematics</option>
                                     <option>Introduction to Physics</option>
                                     <option>Modern World History</option>

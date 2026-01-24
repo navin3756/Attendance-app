@@ -18,7 +18,7 @@ import {
 const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Users', href: '/dashboard/users', icon: Users },
-    { name: 'Classes', href: '/dashboard/classes', icon: BookOpen },
+    { name: 'Batches', href: '/dashboard/classes', icon: BookOpen },
     { name: 'Attendance', href: '/dashboard/attendance', icon: CheckSquare },
     { name: 'Reports', href: '/dashboard/reports', icon: BarChart3 },
 ];

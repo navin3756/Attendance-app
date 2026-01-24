@@ -54,15 +54,15 @@ export default function ClassesPage({
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900">Class Management</h1>
-                    <p className="text-slate-500 text-sm mt-1">View and manage all class schedules and assignments.</p>
+                    <h1 className="text-2xl font-bold text-slate-900">Batch Management</h1>
+                    <p className="text-slate-500 text-sm mt-1">View and manage all dance batches and schedules.</p>
                 </div>
                 <button
                     onClick={() => setIsModalOpen(true)}
                     className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-xl shadow-sm hover:bg-indigo-700 transition-all font-medium whitespace-nowrap active:scale-95"
                 >
                     <Plus size={18} />
-                    Create New Class
+                    Create New Batch
                 </button>
             </div>
 
@@ -71,7 +71,7 @@ export default function ClassesPage({
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                     <input
                         type="text"
-                        placeholder="Search classes..."
+                        placeholder="Search batches..."
                         className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all text-sm"
                     />
                 </div>
@@ -121,8 +121,8 @@ export default function ClassesPage({
                     <div className="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100 text-slate-400">
                         <BookOpen size={24} />
                     </div>
-                    <h3 className="text-slate-800 font-bold italic">No classes found</h3>
-                    <p className="text-slate-500 text-sm max-w-xs mt-1">Start by creating your first class session to begin tracking attendance.</p>
+                    <h3 className="text-slate-800 font-bold italic">No batches found</h3>
+                    <p className="text-slate-500 text-sm max-w-xs mt-1">Start by creating your first dance batch to begin tracking attendance.</p>
                     <button
                         onClick={() => setIsModalOpen(true)}
                         className="mt-6 px-6 py-2 bg-slate-900 text-white rounded-xl font-semibold hover:bg-slate-800 transition-all active:scale-95"

@@ -13,7 +13,7 @@ import {
 
 const stats = [
     { name: 'Total Students', value: '452', icon: Users, change: '+12%', changeType: 'increase', color: 'text-blue-600', bg: 'bg-blue-50' },
-    { name: 'Active Classes', value: '24', icon: BookOpen, change: '4 today', changeType: 'neutral', color: 'text-indigo-600', bg: 'bg-indigo-50' },
+    { name: 'Active Batches', value: '24', icon: BookOpen, change: '4 today', changeType: 'neutral', color: 'text-indigo-600', bg: 'bg-indigo-50' },
     { name: 'Avg. Attendance', value: '92%', icon: CheckSquare, change: '+2.1%', changeType: 'increase', color: 'text-emerald-600', bg: 'bg-emerald-50' },
     { name: 'Growth Rate', value: '18%', icon: TrendingUp, change: '+4%', changeType: 'increase', color: 'text-violet-600', bg: 'bg-violet-50' },
 ];
@@ -59,7 +59,7 @@ export default function DashboardOverview() {
                 {/* Recent Activity */}
                 <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                     <div className="px-8 py-6 border-b border-slate-50 flex items-center justify-between">
-                        <h2 className="font-bold text-slate-900">Today's Classes</h2>
+                        <h2 className="font-bold text-slate-900">Today's Batches</h2>
                         <button
                             onClick={() => alert('Full schedule management coming soon!')}
                             className="text-sm font-semibold text-indigo-600 hover:text-indigo-700"

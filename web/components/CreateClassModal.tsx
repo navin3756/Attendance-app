@@ -61,8 +61,8 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
             <div className="relative bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
                 <div className="p-6 border-b border-slate-100 flex items-center justify-between">
                     <div>
-                        <h2 className="text-xl font-bold text-slate-900">Create New Class</h2>
-                        <p className="text-slate-500 text-sm">Add a new class to your organization</p>
+                        <h2 className="text-xl font-bold text-slate-900">Create New Batch</h2>
+                        <p className="text-slate-500 text-sm">Add a new dance batch to your organization</p>
                     </div>
                     <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-xl transition-colors">
                         <X size={20} className="text-slate-400" />
@@ -71,11 +71,11 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
 
                 <form onSubmit={handleSubmit(onSubmit)} className="p-6 space-y-4">
                     <div className="space-y-1.5">
-                        <label className="text-sm font-semibold text-slate-700">Class Name</label>
+                        <label className="text-sm font-semibold text-slate-700">Batch Name</label>
                         <input
                             {...register('name')}
                             className={`w-full px-4 py-2.5 bg-slate-50 border ${errors.name ? 'border-red-300 focus:ring-red-500/20' : 'border-slate-200 focus:ring-indigo-500/20'} rounded-xl focus:outline-none focus:ring-4 transition-all`}
-                            placeholder="e.g. Advanced Mathematics"
+                            placeholder="e.g. Scottsdale Senior Kids"
                         />
                         {errors.name && <p className="text-xs text-red-500 font-medium">{errors.name.message}</p>}
                     </div>
@@ -110,7 +110,7 @@ export default function CreateClassModal({ isOpen, onClose, onSuccess }: CreateC
                             {isSubmitting ? (
                                 <Loader2 className="animate-spin" size={20} />
                             ) : (
-                                'Create Class'
+                                'Create Batch'
                             )}
                         </button>
                     </div>
