@@ -14,6 +14,7 @@ import {
     X,
     User as UserIcon
 } from 'lucide-react';
+import { useAuth } from './AuthContext';
 
 const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
@@ -26,6 +27,7 @@ const navigation = [
 export default function DashboardSidebar() {
     const pathname = usePathname();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+    const { user, signOut } = useAuth();
 
     return (
         <>
@@ -88,15 +90,18 @@ export default function DashboardSidebar() {
 
                     {/* User Profile Summary */}
                     <div className="p-4 border-t border-slate-100 mt-auto">
-                        <button className="flex items-center gap-3 w-full p-2 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors">
-                            <div className="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center border border-slate-100">
+                        <button
+                            onClick={signOut}
+                            className="flex items-center gap-3 w-full p-2 rounded-xl text-slate-600 hover:bg-slate-50 transition-colors group"
+                        >
+                            <div className="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center border border-slate-100 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
                                 <UserIcon size={18} />
                             </div>
                             <div className="text-left overflow-hidden">
-                                <p className="text-xs font-semibold truncate text-slate-900">Admin User</p>
-                                <p className="text-[10px] text-slate-500 truncate">admin@test.com</p>
+                                <p className="text-xs font-semibold truncate text-slate-900">{user?.user_metadata?.full_name || 'ABCD Staff'}</p>
+                                <p className="text-[10px] text-slate-500 truncate">{user?.email}</p>
                             </div>
-                            <LogOut size={16} className="ml-auto flex-shrink-0" />
+                            <LogOut size={16} className="ml-auto flex-shrink-0 group-hover:text-rose-600 transition-colors" />
                         </button>
                     </div>
                 </div>
