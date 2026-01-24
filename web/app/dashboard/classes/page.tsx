@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, use } from 'react';
 import { BookOpen, Plus, Search, Filter } from 'lucide-react';
 import CreateClassModal from '@/components/CreateClassModal';
