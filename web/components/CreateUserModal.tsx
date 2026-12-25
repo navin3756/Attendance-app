@@ -5,6 +5,7 @@ import { X, User, Mail, Shield, Building2, AlertCircle } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { API_BASE_URL } from '@/lib/api';
 
 const userSchema = z.object({
     full_name: z.string().min(1, 'Full name is required'),
@@ -36,7 +37,7 @@ export default function CreateUserModal({ isOpen, onClose, onSuccess }) {
         setIsSubmitting(true);
         setApiError(null);
         try {
-            const response = await fetch('http://localhost:3001/api/users', {
+            const response = await fetch(`${API_BASE_URL}/api/users`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),

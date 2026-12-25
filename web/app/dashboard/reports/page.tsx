@@ -1,9 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, use } from 'react';
 import { BarChart3, Download, Calendar, Filter, FileText, CheckCircle2, XCircle, Clock } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
 
-export default function ReportsPage() {
+export default function ReportsPage({
+    params,
+    searchParams,
+}: {
+    params: Promise<{ [key: string]: string }>;
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+    const resolvedParams = use(params);
+    const resolvedSearchParams = use(searchParams);
     const [stats, setStats] = useState({ present: 0, absent: 0, late: 0, total: 0 });
     const [classReports, setClassReports] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -13,8 +22,8 @@ export default function ReportsPage() {
         setLoading(true);
         try {
             const [statsRes, classesRes] = await Promise.all([
-                fetch(`http://localhost:3001/api/reports/stats?org_id=${orgId}`),
-                fetch(`http://localhost:3001/api/reports/classes?org_id=${orgId}`)
+                fetch(`${API_BASE_URL}/api/reports/stats?org_id=${orgId}`),
+                fetch(`${API_BASE_URL}/api/reports/classes?org_id=${orgId}`)
             ]);
 
             const statsData = await statsRes.json();
@@ -128,14 +137,20 @@ export default function ReportsPage() {
                     <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
                         <h3 className="font-bold text-slate-900 mb-6">Historical Data</h3>
                         <div className="space-y-4">
-                            <div className="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-slate-100 transition-colors">
+                            <div
+                                onClick={() => alert('Feature coming soon: Monthly Growth Report')}
+                                className="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-slate-100 transition-colors"
+                            >
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 bg-white rounded-xl shadow-sm"><Calendar size={18} className="text-indigo-600" /></div>
                                     <span className="text-sm font-semibold text-slate-700">Monthly Growth</span>
                                 </div>
                                 <Download size={16} className="text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                             </div>
-                            <div className="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-slate-100 transition-colors">
+                            <div
+                                onClick={() => alert('Feature coming soon: Student Ranking Report')}
+                                className="p-4 bg-slate-50 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-slate-100 transition-colors"
+                            >
                                 <div className="flex items-center gap-3">
                                     <div className="p-2 bg-white rounded-xl shadow-sm"><FileText size={18} className="text-emerald-600" /></div>
                                     <span className="text-sm font-semibold text-slate-700">Student Ranking</span>
@@ -149,7 +164,10 @@ export default function ReportsPage() {
                         <div className="absolute -right-4 -top-4 w-32 h-32 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-1000" />
                         <h3 className="text-lg font-bold relative z-10">Generate custom Report</h3>
                         <p className="text-indigo-100 text-sm mt-2 relative z-10 leading-relaxed">Need specific data? Create a custom filter and export to CSV or PDF.</p>
-                        <button className="mt-6 w-full py-3 bg-white text-indigo-600 rounded-2xl font-bold hover:shadow-xl transition-all active:scale-95 relative z-10">
+                        <button
+                            onClick={() => alert('Report Builder will be available in the next update.')}
+                            className="mt-6 w-full py-3 bg-white text-indigo-600 rounded-2xl font-bold hover:shadow-xl transition-all active:scale-95 relative z-10"
+                        >
                             Open Report Builder
                         </button>
                     </div>

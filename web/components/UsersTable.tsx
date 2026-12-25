@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { MoreVertical, Edit2, Trash2, Shield, User, GraduationCap, Users } from 'lucide-react';
+import { API_BASE_URL } from '@/lib/api';
 
 const roleIcons = {
     admin: { icon: Shield, color: 'text-indigo-600', bg: 'bg-indigo-50 border-indigo-100' },
@@ -13,7 +14,7 @@ export default function UsersTable({ users, onRefresh }) {
     const handleDelete = async (id, name) => {
         if (window.confirm(`Are you sure you want to delete user "${name}"? This action cannot be undone.`)) {
             try {
-                const response = await fetch(`http://localhost:3001/api/users/${id}`, {
+                const response = await fetch(`${API_BASE_URL}/api/users/${id}`, {
                     method: 'DELETE',
                 });
                 if (response.ok) {

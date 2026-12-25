@@ -5,8 +5,9 @@ import { z } from 'zod';
 const ClassSchema = z.object({
     name: z.string().min(1, 'Class name is required'),
     org_id: z.string().uuid('Invalid organization ID'),
-    teacher_id: z.string().uuid('Invalid teacher ID'),
+    teacher_id: z.string().uuid('Invalid teacher ID').optional().nullable(),
     schedule: z.string().optional(),
+    category: z.string().optional(), // Added for frontend compatibility
 });
 
 export const getAllClasses = async (req: Request, res: Response) => {
@@ -18,7 +19,14 @@ export const getAllClasses = async (req: Request, res: Response) => {
 
         const { data, error } = await query;
         if (error) throw error;
-        res.json(data);
+
+        // Map 'schedule' back to 'category' for frontend display
+        const mappedData = data?.map(item => ({
+            ...item,
+            category: item.category || item.schedule
+        }));
+
+        res.json(mappedData);
     } catch (error: any) {
         res.status(500).json({ error: error.message });
     }
@@ -27,9 +35,18 @@ export const getAllClasses = async (req: Request, res: Response) => {
 export const createClass = async (req: Request, res: Response) => {
     try {
         const validatedData = ClassSchema.parse(req.body);
+
+        // Map 'category' to 'schedule' column if category is provided
+        const insertData = {
+            name: validatedData.name,
+            org_id: validatedData.org_id,
+            teacher_id: validatedData.teacher_id,
+            schedule: validatedData.category || validatedData.schedule,
+        };
+
         const { data, error } = await supabase
             .from('classes')
-            .insert([validatedData])
+            .insert([insertData])
             .select()
             .single();
 
